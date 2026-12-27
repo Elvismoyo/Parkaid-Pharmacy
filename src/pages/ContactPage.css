@@ -1,0 +1,397 @@
+.pc-page {
+  display: grid;
+  grid-template-columns: minmax(0, 0.89fr) minmax(0, 1.11fr);
+  grid-template-rows: min-content 1fr;
+  grid-template-areas: 'intro form' 'hours form';
+  align-items: start;
+  gap: 2.2rem clamp(2.75rem, 7vw, 7.3rem);
+  padding-block: clamp(3rem, 5.2vw, 5.6rem) clamp(4.25rem, 7vw, 7.5rem);
+  color: var(--ink);
+}
+.pc-intro {
+  grid-area: intro;
+}
+.pc-intro h1 {
+  margin: 0.82rem 0 1.2rem;
+  font-family: var(--serif);
+  font-size: clamp(2.85rem, 4.65vw, 4.15rem);
+  line-height: 1.04;
+  letter-spacing: -0.047em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.pc-lede {
+  max-width: 26em;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: clamp(1.06rem, 1.4vw, 1.18rem);
+}
+.pc-links {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.9rem;
+}
+.pc-links a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  color: var(--ink);
+  width: fit-content;
+}
+.pc-links strong,
+.pc-links a span span {
+  display: block;
+  line-height: 1.45;
+}
+.pc-links strong {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.pc-links a span span {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color 0.2s;
+}
+.pc-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--brand);
+  transition: background-color 0.22s;
+}
+.pc-links a:hover .pc-icon {
+  background: color-mix(in srgb, var(--brand) 12%, var(--mint));
+}
+.pc-links a:hover span span {
+  text-decoration-color: currentColor;
+}
+.pc-hours {
+  grid-area: hours;
+}
+.pc-hours h2,
+.pc-card h2 {
+  margin: 0;
+  font-family: var(--serif);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.pc-hours h2 {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  font-size: clamp(1.55rem, 2.3vw, 1.95rem);
+}
+.pc-hours h2 svg {
+  color: var(--brand);
+  flex-shrink: 0;
+}
+.pc-hours dl {
+  margin: 1rem 0 0.86rem;
+}
+.pc-hours dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.22rem 0.75rem;
+  padding-block: 0.59rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  border-top: 1px solid var(--line);
+}
+.pc-hours dt {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+.pc-hours dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.pc-hours .pc-today {
+  font-weight: 700;
+  color: var(--brand);
+}
+.pc-today span {
+  background: var(--mint);
+  color: var(--brand);
+  padding: 0.13rem 0.52rem;
+  border-radius: 99px;
+  font-size: 0.8125rem;
+  line-height: 1.43;
+}
+.pc-hours p {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.pc-card {
+  grid-area: form;
+  min-width: 0;
+  padding: clamp(1.75rem, 3vw, 2.85rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.32rem;
+  box-shadow: 0 10px 32px #102a2210;
+}
+.pc-card h2 {
+  font-size: clamp(1.85rem, 2.75vw, 2.44rem);
+}
+.pc-card form {
+  margin-top: 0.5rem;
+}
+.pc-card fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.pc-card legend {
+  padding: 0;
+  margin: 0 0 0.1rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.pc-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+}
+.pc-row {
+  min-width: 0;
+  margin-top: 1.1rem;
+}
+.pc-row label {
+  display: block;
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 0.42rem;
+}
+.pc-row :is(input, select, textarea) {
+  display: block;
+  min-height: 3.125rem;
+  border-radius: 0.72rem;
+  border: 1px solid color-mix(in srgb, var(--muted) 60%, var(--surface));
+  background-color: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.45;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  width: 100%;
+  min-width: 0;
+  padding: 0.78rem 0.9rem;
+  scroll-margin-block: 7rem;
+}
+.pc-row :is(input, select, textarea):focus {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-color: var(--brand);
+}
+.pc-row :is(input, textarea)::placeholder {
+  color: var(--muted);
+  opacity: 0.94;
+}
+.pc-row textarea {
+  resize: vertical;
+  min-height: 7.5rem;
+}
+.pc-row select {
+  cursor: pointer;
+  appearance: none;
+  padding-right: 2.4rem;
+  text-overflow: ellipsis;
+}
+.pc-select {
+  position: relative;
+}
+.pc-select svg {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  right: 0.86rem;
+  transform: translateY(-50%);
+  color: var(--brand);
+}
+#pc-privacy,
+.pc-failure {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.63rem;
+  margin-top: 1rem;
+  font-size: 0.94rem;
+  line-height: 1.46;
+  color: var(--muted);
+}
+#pc-privacy svg,
+.pc-failure svg {
+  flex: none;
+  color: var(--brand);
+  margin-top: 0.1rem;
+}
+.pc-failure {
+  background: var(--paper);
+  padding: 1rem;
+  border-radius: 0.68rem;
+  border-left: 3px solid var(--honey, #f5c462);
+}
+.pc-failure a {
+  color: var(--brand);
+  font-weight: 650;
+  text-decoration: underline;
+}
+.pc-card .pc-submit {
+  min-height: 3.3rem;
+  width: 100%;
+  margin-top: 1.44rem;
+}
+.pc-submit:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+.pc-sent {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+.pc-sent > svg {
+  color: var(--brand);
+}
+.pc-sent p {
+  line-height: 1.6;
+  color: var(--muted);
+}
+.pc-sent,
+.pc-failure {
+  scroll-margin-block: 8rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pc-submit svg {
+    animation: pc-loading 0.95s linear infinite;
+  }
+  .pc-sent,
+  .pc-failure {
+    animation: pc-enter 0.32s ease-out both;
+  }
+}
+@keyframes pc-loading {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pc-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 1010px) {
+  .pc-page {
+    column-gap: 2rem;
+  }
+  .pc-card {
+    padding: 1.65rem;
+  }
+  .pc-links a {
+    gap: 0.75rem;
+  }
+}
+@media (max-width: 880px) {
+  .pc-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'intro' 'form' 'hours';
+    grid-template-rows: auto;
+    max-width: 42rem;
+    row-gap: 2rem;
+    padding-top: 2.35rem;
+  }
+  .pc-intro h1 {
+    font-size: clamp(2.45rem, 7.7vw, 3.4rem);
+    margin: 0.6rem 0 0.9rem;
+  }
+  .pc-lede {
+    max-width: 33rem;
+  }
+  .pc-links {
+    margin-top: 1.3rem;
+  }
+  .pc-hours h2 {
+    font-size: 1.85rem;
+  }
+}
+@media (max-width: 535px) {
+  .pc-card {
+    padding: 1.35rem 1.08rem;
+    border-radius: 1.07rem;
+  }
+  .pc-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pc-icon {
+    width: 2.78rem;
+    height: 2.78rem;
+  }
+  .pc-page {
+    row-gap: 1.75rem;
+  }
+  .pc-links {
+    gap: 0.95rem;
+  }
+  .pc-hours dt {
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+  .pc-today span {
+    font-size: 0.78rem;
+    padding: 0.12rem 0.35rem;
+  }
+}
+@media (max-width: 375px) {
+  .pc-hours .pc-today span {
+    display: none;
+  }
+  .pc-hours dl > div {
+    gap: 0.15rem 0.3rem;
+  }
+  .pc-row select {
+    padding-left: 0.65rem;
+    padding-right: 1.85rem;
+  }
+  .pc-select svg {
+    right: 0.45rem;
+  }
+  .pc-card {
+    padding-inline: 0.9rem;
+  }
+}
+.pc-preview {
+  margin: 1.1rem 0 0.4rem;
+  padding: 0.74rem 0.95rem;
+  border-radius: 0.65rem;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background-color: var(--mint);
+}
+#contact-captcha {
+  display: grid;
+  justify-content: center;
+  min-height: 60px;
+  margin: 1.5rem -0.8rem 0;
+}

@@ -1,0 +1,328 @@
+/* The day and evening canvases and their highlights use one fixed coordinate system.
+   Only lighting changes. Anchor the bottom to keep the delivery bike in view. */
+.street-scene {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 59.5%;
+  z-index: -1;
+  container-type: size;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, #0001 8%, #000c 22%, black 31%);
+}
+.street-frame {
+  position: absolute;
+  width: max(100cqw, 150cqh);
+  aspect-ratio: 3/2;
+  top: 80%;
+  left: 65%;
+  transform: translate(-65%, -80%);
+  color-scheme: only light;
+}
+.street-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+.street-night {
+  opacity: 0;
+  transition: opacity 0.72s cubic-bezier(0.32, 0, 0.18, 1);
+}
+.dark .street-night {
+  opacity: 1;
+}
+.street-frame i {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+}
+.glow {
+  left: 32%;
+  top: 10%;
+  width: 14%;
+  height: 21%;
+  background: radial-gradient(closest-side, #8effbb66, transparent);
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.dark .glow {
+  opacity: 0.56;
+}
+.bike-light {
+  left: 55.82%;
+  top: 80.08%;
+  width: 1.36%;
+  height: 2.04%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(#fffde2 12%, #ffe493 25%, #ffb9425c 47%, transparent 71%);
+  transition: opacity 0.7s;
+  opacity: 0;
+}
+.dark .bike-light {
+  opacity: 0.94;
+}
+.glass-light {
+  left: 39%;
+  top: 54%;
+  width: 34.6%;
+  height: 29.8%;
+  clip-path: polygon(0 9%, 100% 1%, 100% 100%, 0 89%);
+  overflow: hidden;
+}
+.glass-light::before {
+  content: '';
+  position: absolute;
+  inset: -20% 0 -20% -30%;
+  width: 34%;
+  transform: translateX(-80%) skewX(-25deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #fffee628 53%,
+    #fffff744 58%,
+    #fffff736 60%,
+    transparent
+  );
+}
+.leaf {
+  width: 1.2%;
+  aspect-ratio: 1.5;
+  top: 4%;
+  left: 91%;
+  border-radius: 87% 10%;
+  background: linear-gradient(40deg, #647923, #c7db6c 49%, #7f8f22 51%, #a2af3b);
+  opacity: 0;
+}
+.leaf.two {
+  left: 28%;
+  top: 5%;
+}
+.dark .leaf {
+  filter: brightness(0.53) hue-rotate(60deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glass-light::before {
+    animation: reflection 16s ease-in-out infinite;
+  }
+  .leaf {
+    animation: fall 15s ease-in-out 2s infinite;
+  }
+  .leaf.two {
+    animation-delay: -3.2s;
+    animation-duration: 19s;
+  }
+  .dark .glow {
+    animation: sign-on 1.3s cubic-bezier(0.28, 0, 0.31, 1) both;
+  }
+  .dark .bike-light {
+    animation: beam 0.75s ease-out both;
+  }
+}
+@keyframes sign-on {
+  0% {
+    opacity: 0;
+  }
+  49% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0.56;
+  }
+}
+@keyframes beam {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  80% {
+    transform: translate(-50%, -50%) scale(1.45);
+  }
+  100% {
+    opacity: 0.94;
+    transform: translate(-50%, -50%);
+  }
+}
+@keyframes reflection {
+  0%,
+  63% {
+    transform: translateX(-80%) skewX(-25deg);
+  }
+  84%,
+  100% {
+    transform: translateX(495%) skewX(-25deg);
+  }
+}
+@keyframes fall {
+  0% {
+    transform: rotate(35deg);
+    opacity: 0;
+  }
+  8%,
+  37% {
+    opacity: 0.86;
+  }
+  14% {
+    transform: translate(-3cqw, 18cqh) rotate(162deg);
+  }
+  27% {
+    transform: translate(3cqw, 46cqh) rotate(295deg);
+  }
+  38% {
+    transform: translate(-5cqw, 63cqh) rotate(418deg);
+  }
+  51%,
+  100% {
+    transform: translate(-1cqw, 87cqh) rotate(530deg);
+    opacity: 0;
+  }
+}
+@media (min-width: 1580px) {
+  .street-scene {
+    width: calc(50% + 9rem);
+  }
+}
+@media (min-width: 1850px) {
+  .hero-content {
+    min-height: 43rem;
+  }
+  .street-scene {
+    max-width: 80rem;
+    left: calc(50% - 9rem);
+    mask-image: linear-gradient(to right, transparent, black 28%, black 92%, transparent);
+  }
+}
+@media (max-width: 1020px) {
+  .street-scene {
+    width: 57.5%;
+    mask-image: linear-gradient(to right, transparent 0%, #0002 7%, black 27%);
+  }
+  .street-frame {
+    left: 58%;
+    transform: translate(-58%, -80%);
+  }
+}
+@media (max-width: 765px) {
+  .street-scene {
+    position: relative;
+    width: 100%;
+    height: min(66.6667vw, 30rem);
+    mask-image: linear-gradient(transparent, black 18%);
+    margin-top: 1.1rem;
+  }
+}
+
+/* Morph a single crescent into a sun rather than replacing the control. */
+.theme {
+  background: color-mix(in srgb, var(--brand) 7%, transparent);
+}
+.theme .phase {
+  color: var(--brand);
+  overflow: visible;
+}
+.theme .phase,
+.theme .orb,
+.theme .shadow,
+.theme .rays,
+.theme .sparkle {
+  transform-origin: 14px 14px;
+  transition:
+    transform 0.66s cubic-bezier(0.32, 0.09, 0.13, 1),
+    opacity 0.48s,
+    color 0.52s;
+}
+.theme .rays {
+  opacity: 0;
+  transform: rotate(-64deg) scale(0.56);
+}
+.dark .phase {
+  color: #ffcf72;
+}
+.dark .theme .orb {
+  transform: scale(0.69);
+}
+.dark .theme .shadow {
+  transform: translate(10px, -7px);
+}
+.dark .theme .sparkle {
+  opacity: 0;
+  transform: translate(3px, -3px) scale(0.55);
+}
+.dark .theme .rays {
+  opacity: 1;
+  transform: none;
+}
+.dark .theme:hover {
+  background: #28483e;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-changing
+    :is(
+      body,
+      .hero,
+      .site-head,
+      .links,
+      .eyebrow,
+      .lead,
+      h1,
+      h2,
+      em,
+      p,
+      button,
+      a,
+      summary,
+      details,
+      .quick,
+      .services,
+      .service-blurb,
+      .more,
+      .package-label,
+      .barcode-notice,
+      .barcode,
+      .popup,
+      .faq,
+      .pr,
+      .pr-initial,
+      .pr-card,
+      .pr-head,
+      .pr-foot,
+      .pr-stars,
+      time,
+      .pc-card,
+      .pc-page,
+      .pc-preview,
+      .pc-icon,
+      .pc-links span,
+      .pc-row label,
+      .pc-hours,
+      .pc-today,
+      legend,
+      select,
+      textarea,
+      input,
+      .pc-privacy,
+      .pc-success
+    ) {
+    transition:
+      color 0.51s ease,
+      background-color 0.51s ease,
+      border-color 0.51s ease,
+      box-shadow 0.51s ease,
+      transform 0.26s ease;
+  }
+  html.theme-changing .links a:after {
+    transition:
+      background-color 0.51s,
+      transform 0.26s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wordmark:is(:hover, :focus-visible) img,
+  .service:is(:hover, :focus-visible),
+  .btn:hover,
+  .fact:hover > svg {
+    transform: none;
+  }
+}

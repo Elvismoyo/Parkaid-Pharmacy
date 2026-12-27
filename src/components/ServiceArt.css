@@ -1,0 +1,193 @@
+/* Small, purpose-drawn illustrations. Keep the palette legible on both surfaces. */
+.service-art {
+  --outline: #153f3b;
+  --small-ink: #276a59;
+  --gold: #e99d14;
+  color-scheme: only light;
+  overflow: visible;
+  display: block;
+  width: 6rem;
+  height: auto;
+  margin-left: -0.3rem;
+}
+.dark .service-art {
+  --outline: #092928;
+  --gold: #ffce6f;
+  --small-ink: #92ddc4;
+  filter: drop-shadow(0 1px 0 #ceffea5e);
+}
+.service-popup .service-art {
+  width: 7.25rem;
+}
+.s-spark,
+.s-pill,
+.s-drop,
+.s-leaves,
+.s-spokes {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.s-leaves {
+  transform-origin: center bottom;
+}
+.s-scan {
+  opacity: 0;
+}
+.package-label {
+  display: inline-flex;
+  margin-top: 0.75rem;
+  background: #fcecc5;
+  color: #674200;
+  border-radius: 0.45rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-weight: 700;
+  padding: 0.23rem 0.65rem;
+}
+.dark .package-label {
+  background: #49391e;
+  color: #ffda87;
+}
+.more svg {
+  transition: transform 0.38s cubic-bezier(0.17, 0.56, 0.28, 1);
+}
+.service:is(:hover, :focus-visible) .more svg {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.service:is(:hover, :focus-visible), .service-popup[open]) {
+    & .s-courier {
+      animation: bike-roll 0.92s ease-in-out;
+    }
+    & .s-spokes {
+      animation: wheel 0.92s ease-in-out;
+    }
+    & .s-lamp {
+      animation: headlamp 0.85s ease-in-out;
+    }
+    & .s-spark {
+      animation: shine 0.9s ease-in-out;
+    }
+    & .s-pill {
+      animation: capsule 0.8s ease-in-out;
+    }
+    & .s-leaves {
+      animation: leaves 1s ease-in-out;
+    }
+    & .s-drop {
+      animation: refill 0.9s ease-in-out;
+    }
+    & .s-scan {
+      animation: scan-parcel 1.15s ease-in-out;
+    }
+    & .s-dot {
+      animation: speaking 0.64s ease-in-out 2;
+    }
+    & .s-dot:nth-child(2) {
+      animation-delay: 0.12s;
+    }
+    & .s-dot:nth-child(3) {
+      animation-delay: 0.24s;
+    }
+  }
+  .btn:is(:hover, :focus-visible) .bike-glyph {
+    animation: bike-roll 0.86s ease-in-out;
+  }
+}
+@keyframes bike-roll {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  26% {
+    transform: translateX(-3px);
+  }
+  70% {
+    transform: translateX(3px);
+  }
+}
+@keyframes wheel {
+  26% {
+    transform: rotate(-15deg);
+  }
+  70% {
+    transform: rotate(25deg);
+  }
+}
+@keyframes headlamp {
+  20%,
+  63% {
+    opacity: 0.12;
+  }
+  41%,
+  87% {
+    opacity: 1;
+  }
+}
+@keyframes shine {
+  45% {
+    transform: scale(1.28) rotate(90deg);
+  }
+}
+@keyframes capsule {
+  33% {
+    transform: translateY(-7px) rotate(16deg);
+  }
+  68% {
+    transform: translateY(1px) rotate(-5deg);
+  }
+}
+@keyframes leaves {
+  30% {
+    transform: rotate(-9deg) scale(1.06);
+  }
+  65% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes refill {
+  40% {
+    transform: translateY(-5px) scale(0.93, 1.08);
+  }
+  68% {
+    transform: translateY(2px) scale(1.09, 0.93);
+  }
+}
+@keyframes scan-parcel {
+  0%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+  15%,
+  84% {
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(10px);
+  }
+}
+@keyframes speaking {
+  0%,
+  65%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-3px);
+  }
+}
+@media (max-width: 620px) {
+  .service .service-art {
+    position: absolute;
+    top: 1.15rem;
+    left: 0.74rem;
+    width: 4.33rem;
+    margin: 0;
+  }
+}
+@media (max-width: 370px) {
+  .service .service-art {
+    width: 3.6rem;
+  }
+}

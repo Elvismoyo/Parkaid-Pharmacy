@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parkaid Pharmacy | 517 Park Avenue, Brooklyn</title>
+    <meta
+      name="description"
+      content="An independent pharmacy at 517 Park Avenue in Brooklyn. Call for refills, check pharmacy hours, or request free local delivery of over-the-counter essentials."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fcf9f0" />
+    <meta property="og:title" content="Parkaid Pharmacy • Brooklyn, NY" />
+    <meta
+      property="og:description"
+      content="Find hours and directions, explore services and request local delivery."
+    />
+    <meta property="og:image" content="/park-avenue.webp" />
+    <link rel="icon" type="image/svg+xml" href="/parkaid.svg" />
+    <script>
+      ;(() => {
+        let preference
+        try {
+          preference = localStorage.getItem('parkaid-theme')
+        } catch {}
+        const night =
+          preference === 'dark' ||
+          (!preference && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.querySelector('meta[name="color-scheme"]').content = night ? 'only dark' : 'only light'
+        if (night) {
+          document.documentElement.classList.add('dark')
+          document.querySelector('meta[name="theme-color"]').content = '#0e2623'
+        }
+        if (location.pathname === '/') {
+          const image = document.createElement('link')
+          image.rel = 'preload'
+          image.as = 'image'
+          image.href = night ? '/park-evening.webp' : '/park-avenue.webp'
+          document.head.append(image)
+        }
+      })()
+    </script>
+    <style>
+      body {
+        margin: 0;
+        background: #fcf9f0;
+        color: #0f392e;
+      }
+      html.dark body {
+        background: #0e2623;
+        color: #faf8ed;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main style="padding: 2rem; font: 1.1rem/1.6 system-ui; max-width: 40rem; margin: auto">
+        <h1>Parkaid Pharmacy</h1>
+        <p>517 Park Avenue, Brooklyn, NY 11205</p>
+        <p>
+          <a style="color: inherit" href="tel:+17188751505">Call (718) 875-1505</a> ·
+          <a
+            style="color: inherit"
+            href="https://maps.google.com/?q=517+Park+Avenue+Brooklyn+NY+11205"
+            >Directions</a
+          >
+        </p>
+        <p>
+          Monday–Thursday 10 AM to 7 PM<br />Friday 10 AM to 2 PM<br />Saturday closed<br />Sunday
+          11 AM to 5 PM
+        </p>
+        <p>Please call for refills, local delivery or holiday hours.</p>
+        <p>Package drop-offs require printed barcoded labels. No QR codes accepted.</p>
+      </main></noscript
+    >
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+I rebuilt this Brooklyn pharmacy’s site with React and TypeScript so customers can check hours, see return requirements and request local delivery.
